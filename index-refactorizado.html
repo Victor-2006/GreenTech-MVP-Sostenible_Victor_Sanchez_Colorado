@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Landing ligera de GreenTech para impulsar la acción climática con una web eficiente y sostenible." />
+  <title>Salvemos el planeta | GreenTech</title>
+  <style>
+    :root {
+      --bg: #f4fdf4;
+      --surface: rgba(0, 0, 0, 0.46);
+      --text: #ffffff;
+      --primary: #2f9e44;
+      --primary-dark: #237636;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      --radius: 999px;
+      --max-width: 72rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #1a1a1a;
+      line-height: 1.5;
+      text-rendering: optimizeLegibility;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,.55)),
+        url("https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1400&q=70") center/cover no-repeat;
+    }
+
+    .hero__content {
+      width: min(100%, var(--max-width));
+      text-align: center;
+      color: var(--text);
+      padding: 2rem;
+      border-radius: 1.5rem;
+      background: var(--surface);
+      backdrop-filter: blur(2px);
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .hero__lead {
+      margin: 0 auto 1.75rem;
+      max-width: 42rem;
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      text-wrap: balance;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      border: 0;
+      padding: 1rem 1.75rem;
+      border-radius: var(--radius);
+      background: var(--primary);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+
+    .cta:hover,
+    .cta:focus-visible {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .cta:focus-visible {
+      outline: 3px solid #d8f5dd;
+      outline-offset: 4px;
+    }
+
+    .cta__icon {
+      width: 1.15rem;
+      height: 1.15rem;
+      flex: 0 0 auto;
+    }
+
+    footer {
+      padding: 1rem;
+      text-align: center;
+      background: #101418;
+      color: #f5f7f8;
+      font-size: 0.95rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <section class="hero__content" aria-labelledby="titulo-principal">
+      <h1 id="titulo-principal">Salvemos el planeta</h1>
+      <p class="hero__lead">Únete a la revolución verde de GreenTech con una experiencia web ligera, accesible y eficiente.</p>
+      <a class="cta" href="#sumate" aria-label="Ir al formulario para colaborar con GreenTech">
+        <svg class="cta__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <path d="M12.01 2c1.72 2.64 2.93 5.28 3.64 7.89 1.31-.91 2.65-1.45 4.03-1.64-.45 4.17-2.48 7.44-6.09 9.81.05 1.48.19 2.79.41 3.94-2.33-.79-4.18-2.06-5.56-3.81-2.16-.15-4.31-.85-6.44-2.11 2.49-1.18 4.42-2.65 5.79-4.42-.63-1.18-.98-2.56-1.05-4.12 1.7.15 3.3.73 4.82 1.73.23-2.4.72-4.76 1.45-7.07Z"/>
+        </svg>
+        Quiero ayudar
+      </a>
+    </section>
+  </main>
+
+  <section id="sumate" hidden aria-hidden="true"></section>
+
+  <footer>
+    GreenTech Solutions © <span id="year"></span>, haciendo un mundo mejor con menos carga digital.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
